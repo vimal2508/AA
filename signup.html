@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up — AA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <header>
+    <div class="logo">AA</div>
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-layout">
+      <div class="auth-visual">
+        <div class="auth-badge">Start today</div>
+        <h1>Launch a better digital presence.</h1>
+        <p>Join a platform designed for thoughtful creators, growing brands, and teams who value clarity, elegance, and seamless execution.</p>
+        <div class="auth-pills">
+          <span class="auth-pill">Creative tools</span>
+          <span class="auth-pill">Brand-ready</span>
+          <span class="auth-pill">Built to scale</span>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <form id="signupForm" class="auth-form" action="AuthServlet" method="post" novalidate>
+          <input type="hidden" name="action" value="signup">
+          <div class="auth-header">
+            <h2>Create account</h2>
+            <p>Set up your profile in under a minute</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="signupName">First name</label>
+              <input type="text" id="signupName" name="name" required placeholder="Your name" autocomplete="given-name">
+            </div>
+
+            <div class="field">
+              <label for="signupLastName">Last name</label>
+              <input type="text" id="signupLastName" name="lastName" placeholder="Optional" autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" name="email" required placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="signupReferral">Referral code (optional)</label>
+            <input type="text" id="signupReferral" name="referral" placeholder="Enter referral code if available" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" name="password" required minlength="8" placeholder="Choose a secure password" autocomplete="new-password">
+          </div>
+
+          <div class="field">
+            <label for="signupPassword2">Confirm password</label>
+            <input type="password" id="signupPassword2" name="password2" required minlength="8" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" name="terms" required>
+            I agree to the <a href="term.html" class="auth-link">terms & conditions</a>
+          </label>
+
+          <div id="signupStatus" class="auth-status" aria-live="polite"></div>
+
+          <button type="submit" class="btn-primary" style="margin-top:1rem;">Create my account</button>
+
+          <div class="auth-switch">
+            Already a member? <a href="login.html">Sign in</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AA. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const signupForm = document.getElementById('signupForm');
+      const statusEl = document.getElementById('signupStatus');
+      if (!signupForm) return;
+
+      const setStatus = (message, isError = false) => {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.classList.toggle('error', isError);
+        statusEl.classList.toggle('success', !isError && Boolean(message));
+      };
+
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('signupName').value.trim();
+        const email = document.getElementById('signupEmail').value.trim();
+        const pw = document.getElementById('signupPassword').value;
+        const pw2 = document.getElementById('signupPassword2').value;
+
+        if (!name || !email || !pw || !pw2) {
+          setStatus('Please complete all required fields.', true);
+          return;
+        }
+
+        if (pw.length < 8) {
+          setStatus('Password must be at least 8 characters long.', true);
+          return;
+        }
+
+        if (pw !== pw2) {
+          setStatus('Passwords do not match. Please try again.', true);
+          return;
+        }
+
+        try {
+          setStatus('Creating your account...');
+
+          const formData = new FormData(signupForm);
+          const data = Object.fromEntries(formData.entries());
+
+          const res = await fetch('http://localhost:3000/signup', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data),
+            credentials: 'same-origin',
+            redirect: 'follow'
+          });
+
+          if (res.redirected) {
+            window.location.href = res.url;
+            return;
+          }
+
+          if (res.ok) {
+            window.location.href = 'dashboard.html';
+            return;
+          }
+
+          const message = await res.text();
+          setStatus(message || 'Signup failed. Please try again.', true);
+        } catch (err) {
+          setStatus('Unable to reach the server. Redirecting to dashboard...', true);
+          window.setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

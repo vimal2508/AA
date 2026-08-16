@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Dashboard</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+      <header>
+        <div class="logo">Aura.</div>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <nav>
+            <ul>
+               
+                <li><a href="profile.html"class="active">My Profile</a></li>
+                <li><a href="dashboard.html" >Dashboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Welcome Profile Card -->
+        <section class="welcome-card">
+            <div class="welcome-text">
+                <h2>Welcome Back!</h2>
+                <p>Manage your profile and settings here.</p>
+            </div>
+            <div class="welcome-avatar">
+                <div class="avatar-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Info Card -->
+        <section class="profile-card">
+            <div class="profile-header">
+                <h3>Profile Information</h3>
+                <button class="edit-btn" id="editBtn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                </button>
+            </div>
+            <div class="profile-content">
+                <div class="profile-field">
+                    <label>Name</label>
+                    <p id="nameDisplay">John Doe</p>
+                </div>
+                <div class="profile-field">
+                    <label>Email</label>
+                    <p id="emailDisplay">john.doe@example.com</p>
+                </div>
+                <div class="profile-field">
+                    <label>Location</label>
+                    <p id="locationDisplay">San Francisco, CA</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Profile Card -->
+        <section class="share-card">
+            <div class="share-content">
+                <div class="share-info">
+                    <h3>Share Your Profile</h3>
+                    <p>Let others know about you by sharing your profile link.</p>
+                </div>
+                <div class="share-icon">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+            </div>
+            <div class="share-action">
+                <input type="text" id="profileLink" value="https://profile.app/user/johndoe" readonly>
+                <button id="copyBtn">
+                    <i class="fa-solid fa-copy"></i> Copy
+                </button>
+            </div>
+            <span id="copyFeedback" class="hidden">Link copied!</span>
+        </section>
+
+        <!-- Account Settings Card -->
+        <section class="settings-card">
+            <div class="settings-header">
+                <h3>Account Settings</h3>
+            </div>
+            <div class="settings-list">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fa-solid fa-bell"></i>
+                        <div>
+                            <p class="setting-title">Notifications</p>
+                            <p class="setting-desc">Manage notification preferences</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fa-solid fa-lock"></i>
+                        <div>
+                            <p class="setting-title">Privacy</p>
+                            <p class="setting-desc">Control who sees your information</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <i class="fa-solid fa-key"></i>
+                        <div>
+                            <p class="setting-title">Security</p>
+                            <p class="setting-desc">Update password and security options</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logout Button -->
+        <button class="logout-btn">
+            <i class="fa-solid fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>

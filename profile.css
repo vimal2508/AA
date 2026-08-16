@@ -1,0 +1,440 @@
+/* ========================================
+   Profile Dashboard - Lace Theme
+   ======================================== */
+
+:root {
+    --bg-lace: #F9F6F0;
+    --text-main: #2C2C2C;
+    --text-muted: #666666;
+    --accent: #C5A059;
+    --card-bg: #FFFFFF;
+    --lace-light: #FBF9F5;
+    --lace-border: #E8DFD5;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-lace);
+    color: var(--text-main);
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   Welcome Card
+   ======================================== */
+
+.welcome-card {
+    background: linear-gradient(135deg, #E8DFD5 0%, #D4C4B5 100%);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.08);
+    border: 1px solid rgba(197, 160, 89, 0.15);
+}
+
+.welcome-text h2 {
+    font-size: 22px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.welcome-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.welcome-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: var(--accent);
+    box-shadow: 0 4px 10px rgba(197, 160, 89, 0.12);
+    border: 2px solid var(--accent);
+}
+
+/* ========================================
+   Profile Card
+   ======================================== */
+
+.profile-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--lace-border);
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--lace-border);
+}
+
+.profile-header h3 {
+    font-size: 18px;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.edit-btn {
+    background: var(--accent);
+    color: var(--card-bg);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edit-btn:hover {
+    background: #B8915A;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
+}
+
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-field label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-field p {
+    font-size: 15px;
+    color: var(--text-main);
+    margin: 0;
+}
+
+/* ========================================
+   Share Card
+   ======================================== */
+
+.share-card {
+    background: linear-gradient(135deg, #C5A059 0%, #B8915A 100%);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--card-bg);
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.share-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.share-info h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.share-info p {
+    font-size: 13px;
+    opacity: 0.95;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.share-icon {
+    font-size: 32px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.share-action {
+    display: flex;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 6px 4px;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.share-action input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--card-bg);
+    padding: 8px 12px;
+    font-size: 12px;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.share-action input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.share-action button {
+    background: var(--card-bg);
+    color: var(--accent);
+    border: none;
+    padding: 8px 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.share-action button:hover {
+    background: #F5F1E8;
+    transform: translateY(-1px);
+}
+
+#copyFeedback {
+    font-size: 12px;
+    color: #D4EDDA;
+    text-align: right;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ========================================
+   Settings Card
+   ======================================== */
+
+.settings-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--lace-border);
+}
+
+.settings-header h3 {
+    font-size: 18px;
+    color: var(--text-main);
+    font-weight: 600;
+    margin: 0 0 16px 0;
+}
+
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lace-border);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item:hover {
+    background: var(--lace-light);
+    margin: 0 -4px;
+    padding: 14px 4px;
+    border-radius: 6px;
+}
+
+.setting-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.setting-info i {
+    font-size: 18px;
+    color: var(--accent);
+    width: 24px;
+}
+
+.setting-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.setting-title {
+    font-size: 15px;
+    color: var(--text-main);
+    font-weight: 600;
+    margin: 0;
+}
+
+.setting-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.setting-item > i:last-child {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ========================================
+   Logout Button
+   ======================================== */
+
+.logout-btn {
+    background: transparent;
+    color: #DC3545;
+    border: 2px solid #DC3545;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.logout-btn:hover {
+    background: #DC3545;
+    color: var(--card-bg);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .welcome-card {
+        padding: 18px;
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .welcome-text h2 {
+        font-size: 20px;
+    }
+
+    .profile-card,
+    .settings-card {
+        padding: 16px;
+    }
+
+    .share-card {
+        padding: 16px;
+    }
+
+    .share-content {
+        flex-direction: column;
+    }
+
+    .share-action {
+        width: 100%;
+    }
+
+    .share-action input {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 400px) {
+    .dashboard-container {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .avatar-circle {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .welcome-text h2 {
+        font-size: 18px;
+    }
+
+    .welcome-text p {
+        font-size: 12px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .edit-btn {
+        align-self: flex-start;
+    }
+}

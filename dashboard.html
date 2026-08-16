@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dashboard-main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Aura.</div>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+        <nav>
+            <ul>
+               
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">logout</a></li>
+            </ul>
+        </nav>
+        <button id="themeToggle" class="btn-secondary">✨ Sparkle</button>
+    </header>
+    <hr>
+
+    <main class="dashboard-main">
+        <!-- Welcome Section -->
+        <section class="welcome-banner">
+            <div class="welcome-content">
+                <h1>Welcome Back!</h1>
+                <p>Here's a quick overview of your activities and account status.</p>
+            </div>
+            <div class="welcome-visual">
+                <div class="avatar-large">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="stats-section">
+            <h2>Your Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Activities</h3>
+                        <p class="stat-value">24</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Achievements</h3>
+                        <p class="stat-value">12</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Streak</h3>
+                        <p class="stat-value">7</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Rank</h3>
+                        <p class="stat-value">#5</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="actions-section">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <button class="action-card">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Edit Profile</span>
+                </button>
+                <button class="action-card">
+                    <i class="fa-solid fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+                <button class="action-card">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Notifications</span>
+                </button>
+                <button class="action-card">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download Data</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-title">Completed Daily Challenge</p>
+                        <p class="activity-time">2 hours ago</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-title">Added new friend</p>
+                        <p class="activity-time">5 hours ago</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-title">Earned Achievement Badge</p>
+                        <p class="activity-time">1 day ago</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fa-solid fa-comment"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-title">New comment on your post</p>
+                        <p class="activity-time">2 days ago</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Want to See More?</h2>
+            <p>Visit your profile page to manage all your account settings and preferences.</p>
+            <a href="profile.html" class="btn-primary">
+                <i class="fa-solid fa-arrow-right"></i> Go to Profile
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aura. All rights reserved.</p>
+    </footer>
+
+    <script src="js/common.js"></script>
+</body>
+</html>

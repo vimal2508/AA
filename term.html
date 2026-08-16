@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="terms-page">
+    <header class="navbar">
+        <div class="nav-title">TERMS & CONDITIONS</div>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user-circle"></i>
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-bars" id="menu-toggle"></i>
+        </div>
+    </header>
+
+    <main class="container terms-container">
+        <section class="terms-card">
+            <div class="terms-header">
+                <h1>Terms & Conditions</h1>
+                <p>Updated on 15 August 2026</p>
+            </div>
+
+            <div class="terms-content">
+                <div class="terms-section">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By accessing and using our services, you agree to comply with all applicable terms and conditions. These terms govern your use of the platform and all associated services.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>2. Account Responsibilities</h3>
+                    <p>You are responsible for maintaining the confidentiality of your account details and for all activities that occur under your account. You agree to provide accurate and current information.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>3. Prohibited Conduct</h3>
+                    <p>Users must not misuse, exploit, or interfere with the service, including unauthorized access attempts, fraudulent activity, or any action that may disrupt platform stability or security.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>4. Data Privacy</h3>
+                    <p>We may collect and use personal data to provide, improve, and secure our services. Information is handled in accordance with our privacy policy and relevant legal requirements.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>5. Payment and Refunds</h3>
+                    <p>Any services requiring payment are subject to the applicable fees and refund policy. We may suspend access if billing information is inaccurate or payments fail.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>6. Limitation of Liability</h3>
+                    <p>We are not liable for indirect, incidental, or consequential damages arising from the use of our services, except as required by law.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3>7. Changes to Terms</h3>
+                    <p>We reserve the right to update these terms at any time. Continued use of the service after updates indicates your acceptance of the revised terms.</p>
+                </div>
+            </div>
+
+            <div class="terms-actions">
+                <button type="button" class="btn-secondary" id="declineTerms">Decline</button>
+                <button type="button" class="btn-primary" id="acceptTerms">Accept</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const acceptBtn = document.getElementById('acceptTerms');
+            const declineBtn = document.getElementById('declineTerms');
+
+            if (acceptBtn) {
+                acceptBtn.addEventListener('click', () => {
+                    window.location.href = 'signup.html';
+                });
+            }
+
+            if (declineBtn) {
+                declineBtn.addEventListener('click', () => {
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
